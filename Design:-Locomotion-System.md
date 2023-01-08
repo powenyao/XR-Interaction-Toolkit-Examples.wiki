@@ -80,5 +80,5 @@ On the contrary, the proposed architecture "linearizes" the control flow, so tha
  - Maximum flexibility - can enable any subset of move/turn on any hand.
    - One may in fact enable both continuous and non-continuous simultaneously. This could be useful if the inputs are exclusive, e.g. axis to move, primary button to teleport. This may also be a user error, and the API user is expected to check [TBD].
 
-### Future Work
+## Future Work
 As the provider as a whole is no longer disabled, it could waste some cycles running a "blank" `Update()` loop on every frame.
