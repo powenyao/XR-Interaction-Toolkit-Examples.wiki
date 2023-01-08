@@ -75,9 +75,7 @@ The scheme manager is duplicated on each hand and manages its respective input a
 
 The original scheme manager works centrally for the XR rig, and enables/disables providers as a whole (in addition to input masking if applicable).
 
-On the contrary, the proposed architecture "linearizes" the control flow, so that it cascades from scheme manager --> input actions --> locomotion providers.
-
-#### Advantages
+On the contrary, the proposed architecture "linearizes" the control flow, so that it cascades from scheme manager --> input actions --> locomotion providers. Advantages:
  - Provides cleaner abstractions to adjust each stage independently.
  - Maximum flexibility - can enable any subset of move/turn on any hand.
    - One may in fact enable both continuous and non-continuous simultaneously. This could be useful if the inputs are exclusive, e.g. axis to move, primary button to teleport. This may also be a user error, and the API user is expected to check [TBD].
