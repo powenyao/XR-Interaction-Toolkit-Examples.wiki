@@ -15,13 +15,15 @@ flowchart LR
     CT[Continuous Turn Provider]
     NCT[Snap Turn Provider]
   end
-  subgraph AM [Action Maps]
-    LMA[Left Move Actions]
-    LSA[Left Spin Actions]
-    LTA[Left Teleport Actions]
-    RMA[Right Move Actions]
-    RSA[Right Spin Actions]
-    RTA[Right Teleport Actions]
+  subgraph Action Maps
+    LA_CM[Left Move Actions]
+    LA_CT[Left Turn Actions]
+    LA_NCM[Left Teleport Actions]
+    LA_NCT[Left Snap Actions]
+    RA_CM[Right Move Actions]
+    RA_CT[Right Turn Actions]
+    RA_NCM[Right Teleport Actions]
+    RA_NCT[Right Snap Actions]
   end
   subgraph Locomotion Scheme Managers
     LSM[Left Scheme Manager]
@@ -31,27 +33,29 @@ flowchart LR
   NCM --> LS
   CT --> LS
   NCT --> LS
-  LMA --> CM
-  RMA --> CM
-  LTA -. via interactor .-> NCM
-  RTA -. via interactor .-> NCM
-  LSA --> CT
-  RSA --> CT
-  LSA --> NCT
-  RSA --> NCT
-  LSM --> LMA
-  LSM --> LTA
-  LSM --> LSA
-  RSM --> RMA
-  RSM --> RTA
-  RSM --> RSA
-  linkStyle 4,6,8,10,12,13,14 stroke:#b5473e,color:black;
-  linkStyle 5,7,9,11,15,16,17 stroke:#3e60b5,color:black;
+  LA_CM --> CM
+  RA_CM --> CM
+  LA_NCM -. via interactor .-> NCM
+  RA_NCM -. via interactor .-> NCM
+  LA_CT --> CT
+  RA_CT --> CT
+  LA_NCT --> NCT
+  RA_NCT --> NCT
+  LSM --> LA_CM
+  LSM --> LA_NCM
+  LSM --> LA_CT
+  LSM --> LA_NCT
+  RSM --> RA_CM
+  RSM --> RA_NCM
+  RSM --> RA_CT
+  RSM --> RA_NCT
+  linkStyle 4,6,8,10,12,13,14,15 stroke:#b5473e,color:black;
+  linkStyle 5,7,9,11,16,17,18,19 stroke:#3e60b5,color:black;
   classDef leftNode fill:#f2c1bd,stroke:#b0b0b0;
   classDef rightNode fill:#bdcff2,stroke:#b0b0b0;
   classDef neutralNode fill:#dcdcde,stroke:#b0b0b0;
-  class LMA,LTA,LSA,LSM leftNode;
-  class RMA,RTA,RSA,RSM rightNode;
+  class LA_CM,LA_NCM,LA_CT,LA_NCT leftNode;
+  class RA_CM,RA_NCM,RA_CT,RA_NCT rightNode;
   class CM,NCM,CT,NCT,LS neutralNode;
 ```
 
@@ -69,7 +73,7 @@ The action maps and scheme manager is modified with respect to [Unity's referenc
  - Continuous Turn
  - Non-continuous Turn
 
-The scheme manager is duplicated on each hand and manages its respective input actions only. When a scheme is "turned on", it allows inputs to pass through to the respective locomotion provider.
+The scheme manager is duplicated on each hand and manages its respective input actions only. When a scheme is "turned on", it allows inputs to pass through to the respective locomotion provider. Caveat: This also means that each action should now have a 1:1 mapping to a control scheme.
 
 ### Comparison to Unity's reference implementation
 
@@ -80,5 +84,7 @@ On the contrary, the proposed architecture "linearizes" the control flow, so tha
  - Maximum flexibility - can enable any subset of move/turn on any hand.
    - One may in fact enable both continuous and non-continuous simultaneously. This could be useful if the inputs are exclusive, e.g. axis to move, primary button to teleport. This may also be a user error, and the API user is expected to check [TBD].
 
-## Future Work
-As the provider as a whole is no longer disabled, it could waste some cycles running a "blank" `Update()` loop on every frame.
+## Caveats and Future Work
+1. Each action must be 1:1 mapped to a control scheme, even if the same control is used for multiple schemes.
+   - For example, the same primary axis binding is used for both continuous and snap turn, but must be defined independently with unique masks.
+2. As the provider as a whole is no longer disabled, it could waste some cycles running a "blank" `Update()` loop on every frame.
