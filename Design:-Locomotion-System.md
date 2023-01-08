@@ -1,5 +1,3 @@
-# Configurable Locomotion System
-
 ## Goals
 - Support continuous move, non-continuous move (teleport), continuous turn, non-continuous turn
 - Handle any subset of locomotion abilities on either hand
