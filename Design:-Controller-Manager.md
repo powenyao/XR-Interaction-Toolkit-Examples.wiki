@@ -25,13 +25,13 @@ For our purposes, we would also like the user to perform locomotion while holdin
 ```mermaid
 stateDiagram-v2
   direction LR
-  Select --> Teleport+Idle : Activate
-  Teleport+Idle --> Select : Complete
+  Select --> Teleport : Activate
+  Teleport --> Select : Complete
   Select --> Interact : Grab
   Interact --> Select : Drop
   Interact --> Teleport+Grab : Activate
   Teleport+Grab --> Interact : Complete
-  Teleport+Grab --> Teleport+Idle : Drop
+  Teleport+Grab --> Teleport : Drop
 ```
 
 ## Code [TBD]
