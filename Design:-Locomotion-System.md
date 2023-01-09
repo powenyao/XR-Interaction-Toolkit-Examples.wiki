@@ -75,7 +75,7 @@ The action maps and scheme manager is modified with respect to [Unity's referenc
 
 The scheme manager is duplicated on each hand and manages its respective input actions only. When a scheme is "turned on", it allows inputs to pass through to the respective locomotion provider.
 
-Caveat: This also means that each action should now have a 1:1 mapping to a control scheme / provider:  
+Caveat: This also means that each action should now have a 1:1 mapping to a control scheme / provider. In other words, select only one per input binding:  
 <img width="192" alt="image" src="https://user-images.githubusercontent.com/8874825/211232992-22d32780-9965-43bb-bb0a-2732621c81bc.png">
 
 ### Comparison to Unity's reference implementation
