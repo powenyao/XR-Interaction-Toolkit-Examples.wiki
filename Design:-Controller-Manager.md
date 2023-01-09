@@ -29,9 +29,9 @@ stateDiagram-v2
   Teleport --> Select : Complete
   Select --> Interact : Grab
   Interact --> Select : Drop
-  Interact --> Teleport+Grab : Activate
-  Teleport+Grab --> Interact : Complete
-  Teleport+Grab --> Teleport : Drop
+  Interact --> Teleport+Interact : Activate
+  Teleport+Interact --> Interact : Complete
+  Teleport+Interact --> Teleport : Drop
 ```
 
 ## Code [TBD]
