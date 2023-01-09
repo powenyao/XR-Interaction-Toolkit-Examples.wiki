@@ -1,4 +1,6 @@
 ## Goals
+
+Goal of this feature is to allow flexible configuration of multiple locomotion abilities, while in-game. Particularly:
 - Support continuous move, non-continuous move (teleport), continuous turn, non-continuous turn
 - Handle any subset of locomotion abilities on either hand
 - Allow runtime configuration of subsets, such as through wearable bands
