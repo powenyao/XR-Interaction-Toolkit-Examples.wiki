@@ -1,5 +1,4 @@
 ## Goals
-//hi
 Purpose of the controller manager is to ensure that the right XR controllers and input bindings are enabled based on whether the user is "idle", "teleporting", or "interacting" with an object. For instance:
  - Disable ability to grab when performing a teleportation
  - Disable other interactors when one is grabbing an object (i.e. between direct and ray)
