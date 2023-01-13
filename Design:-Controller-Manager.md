@@ -33,6 +33,13 @@ stateDiagram-v2
   Teleport+Interact --> Teleport : Drop
 ```
 
-## Code [TBD]
+## Design Decisions
 
-Both state flows would be supported, based on a flag to switch anchor adjustment. However changing this flag dynamically seems tricky.
+ - Currently only the second state machine is supported, as that is the main use-case.
+ - As each hand can have its own locomotion abilities, the controller manager is defined independently for both left and right.
+ - Each hand has two types of "selectors": direct and ray. Ideally, both these selectors should be disabled when either one grabs an object (thereby exiting the select state).
+   - However, as long as the ray interactor is configured into the state machine, there is no functional/cosmetic concern as the direct interactor does not have a ray component.
+
+## Future Work
+
+There is a placeholder flag to switch to the first state machine, but is unimplemented.
