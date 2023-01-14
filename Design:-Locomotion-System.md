@@ -90,7 +90,9 @@ On the contrary, the proposed architecture "linearizes" the control flow, so tha
    - One may in fact enable both continuous and non-continuous simultaneously. This could be useful if the inputs are exclusive, e.g. axis to move, primary button to teleport. This may also be a user error, and the API user is expected to check [TBD].
 
 ## Caveats and Future Work
-1. Each action must be 1:1 mapped to a locomotion provider, even if the same control is used for multiple schemes.
+1. Ensure that ray interactor for teleport controller has "Select Action Trigger" set to "State". Without this, teleport will fail if the ray is moved between distinct teleportation areas.
+2. Each action must be 1:1 mapped to a locomotion provider, even if the same control is used for multiple schemes.
    - For example, the same primary axis binding is used for both continuous and snap turn. However they must be defined independently with unique masks, and linked correspondingly to the turn providers.
    - To bypass this limitation, one approach could be to unassign/assign actions mapped to different providers, based on the control scheme. However this means the LSM would need to remember the original setting to restore it when needed.
-2. As the provider as a whole is no longer disabled, it could waste some cycles running a "blank" `Update()` loop on every frame.
+3. As the provider as a whole is no longer disabled, it could waste some cycles running a "blank" `Update()` loop on every frame.
+4. Input binding for teleport cancellation should use generic `Primary2DAxisClick` instead of controller-specific bindings like `joystickClicked` and `touchpadClicked`.
